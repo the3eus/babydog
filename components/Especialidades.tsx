@@ -23,14 +23,18 @@ export function Especialidades() {
           </p>
         </div>
 
-        <ul className="mt-8 flex flex-wrap gap-3">
+        {/* Grade de cartões de mesma altura e largura: tudo alinhado em colunas.
+            No celular (2 colunas), o último item ímpar ocupa a linha inteira. */}
+        <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
           {especialidades.map((especialidade) => (
             <li
               key={especialidade}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-ink ring-1 ring-brand/10"
+              className="flex min-h-[4.5rem] items-center gap-3 rounded-2xl bg-white px-4 py-4 text-[0.95rem] font-semibold leading-snug text-ink shadow-sm ring-1 ring-brand/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-brand/25 max-md:last:odd:col-span-2 sm:px-5"
             >
-              <IconeCheck className="size-4 shrink-0 text-accent-dark" />
-              {especialidade}
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent-dark">
+                <IconeCheck className="size-4" />
+              </span>
+              <span className="min-w-0 break-words">{especialidade}</span>
             </li>
           ))}
         </ul>
