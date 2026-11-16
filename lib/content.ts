@@ -156,8 +156,6 @@ export const embedMapa = `https://www.google.com/maps?q=${enderecoParaMapa}&outp
 export const navegacao = [
   { rotulo: "A clínica", href: "#a-clinica" },
   { rotulo: "Atendimentos", href: "#atendimentos" },
-  { rotulo: "Diferenciais", href: "#diferenciais" },
-  { rotulo: "Dúvidas", href: "#duvidas" },
   { rotulo: "Contato", href: "#contato" },
 ] as const;
 

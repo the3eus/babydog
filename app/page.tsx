@@ -1,29 +1,22 @@
 import { Atendimentos } from "@/components/Atendimentos";
-import { ComoFunciona } from "@/components/ComoFunciona";
 import { Contato } from "@/components/Contato";
-import { Depoimentos } from "@/components/Depoimentos";
-import { Diferenciais } from "@/components/Diferenciais";
-import { Duvidas } from "@/components/Duvidas";
 import { Especialidades } from "@/components/Especialidades";
-import { Estrutura } from "@/components/Estrutura";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Localizacao } from "@/components/Localizacao";
 import { Sobre } from "@/components/Sobre";
 import { WhatsAppFlutuante } from "@/components/WhatsAppFlutuante";
-import { buscarAvaliacoesGoogle } from "@/lib/avaliacoes-google";
 
 /**
- * Ordem das seções na página — ver histórico de commits para o raciocínio
- * por trás da ordem atual.
+ * Ordem das seções na página.
  *
- *   Hero, Sobre, Contato, Especialidades, Atendimentos, Como funciona,
- *   Depoimentos, Dúvidas, Diferenciais, Estrutura, Localização
+ *   Hero, Sobre, Contato, Especialidades, Atendimentos, Localização
+ *
+ * Removidas a pedido: Como funciona, Depoimentos, Dúvidas, Diferenciais e
+ * Estrutura (os componentes continuam em `components/`, só não são usados).
  */
-export default async function Home() {
-  const avaliacoesGoogle = await buscarAvaliacoesGoogle();
-
+export default function Home() {
   return (
     <>
       <a
@@ -41,11 +34,6 @@ export default async function Home() {
         <Contato />
         <Especialidades />
         <Atendimentos />
-        <ComoFunciona />
-        <Depoimentos avaliacoesGoogle={avaliacoesGoogle} />
-        <Duvidas />
-        <Diferenciais />
-        <Estrutura />
         <Localizacao />
       </main>
 
