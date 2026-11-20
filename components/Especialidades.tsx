@@ -1,11 +1,16 @@
+import Image from "next/image";
 import { especialidades, especialidadesSecao } from "@/lib/content";
 import { IconeCheck } from "./icons";
+import petloveLogo from "@/public/petlove-logo.png";
 
 /**
  * Lista as especialidades por nome, sem descrição por item — quem já sabe
  * que precisa de um oftalmologista, por exemplo, só quer confirmar que a
  * clínica tem. "Especialidades" em `atendimentos` (Atendimentos.tsx) já
  * cobre o conceito geral; esta seção detalha quais.
+ *
+ * Cartões com `petlove: true` ganham o selo "Atende Petlove" no topo. Os sem
+ * selo reservam o mesmo espaço, para os nomes ficarem alinhados na grade.
  */
 export function Especialidades() {
   return (
@@ -21,24 +26,57 @@ export function Especialidades() {
           <p className="mt-3 leading-relaxed text-ink-soft">
             {especialidadesSecao.subtitulo}
           </p>
+
+          {/* Legenda do selo */}
+          <p className="mt-5 flex flex-wrap items-center gap-2.5 text-sm text-ink-soft">
+            <SeloPetlove />
+            <span>{especialidadesSecao.legendaPetlove}</span>
+          </p>
         </div>
 
-        {/* Grade de cartões de mesma altura e largura: tudo alinhado em colunas.
-            No celular (2 colunas), o último item ímpar ocupa a linha inteira. */}
-        <ul className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {especialidades.map((especialidade) => (
+        {/* Celular: lista de 1 coluna, nome à esquerda e selo à direita — em
+            2 colunas estreitas os nomes longos quebravam no meio da palavra.
+            A partir de md: grade de cartões iguais, selo no topo. */}
+        <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-4 md:gap-4">
+          {especialidades.map(({ nome, petlove }) => (
             <li
-              key={especialidade}
-              className="flex min-h-[4.5rem] items-center gap-3 rounded-2xl bg-white px-4 py-4 text-[0.95rem] font-semibold leading-snug text-ink shadow-sm ring-1 ring-brand/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-brand/25 max-md:last:odd:col-span-2 sm:px-5"
+              key={nome}
+              className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-sm ring-1 ring-brand/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-brand/25 md:flex-col md:items-stretch md:justify-start md:p-5"
             >
-              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent-dark">
-                <IconeCheck className="size-4" />
-              </span>
-              <span className="min-w-0 break-words">{especialidade}</span>
+              {/* Espaço do selo. No md+ fica no topo e é reservado mesmo sem
+                  selo, para os nomes alinharem; no celular vai para a direita
+                  e some quando vazio. */}
+              <div className="order-last flex shrink-0 items-center max-md:empty:hidden md:order-first md:h-6">
+                {petlove && <SeloPetlove />}
+              </div>
+
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="hidden size-9 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent-dark sm:inline-flex">
+                  <IconeCheck className="size-4" />
+                </span>
+                <span className="min-w-0 text-[0.95rem] font-semibold leading-snug text-ink">
+                  {nome}
+                </span>
+              </div>
             </li>
           ))}
         </ul>
       </div>
     </section>
+  );
+}
+
+/**
+ * Selo "Atende Petlove": texto + logo oficial da Petlove, nas cores da marca.
+ * O `alt` do logo completa a frase para leitores de tela ("Atende Petlove").
+ */
+function SeloPetlove() {
+  return (
+    <span className="inline-flex h-6 shrink-0 items-center gap-1.5 rounded-full bg-petlove/[0.07] pl-2.5 pr-2 ring-1 ring-petlove/20">
+      <span className="text-[0.7rem] font-semibold uppercase tracking-wide text-petlove">
+        {especialidadesSecao.seloPetlove}
+      </span>
+      <Image src={petloveLogo} alt="Petlove" className="h-3.5 w-auto" />
+    </span>
   );
 }

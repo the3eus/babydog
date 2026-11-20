@@ -30,7 +30,7 @@ There is no test suite.
 build. The scripts are CJS, ESLint-ignored, and read raw source assets from
 `../imagens clinica babydog/` — a folder *outside* this repo, a sibling of it.
 They write optimized files into `public/`.
-- `gen-estrutura.js`, `gen-marca.js`, `gen-icons.js` — need `sharp` (present as
+- `gen-estrutura.js`, `gen-logo.js` — need `sharp` (present as
   a Next.js optional dependency, not in `package.json`).
 - `gen-hero-mobile-poster.js` — needs `ffmpeg` on `PATH`.
 

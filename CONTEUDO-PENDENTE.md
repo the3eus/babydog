@@ -11,11 +11,13 @@ provisória claramente identificada, ou simplesmente não aparecem.
 
 ## 1. Logo oficial · RESOLVIDO (22/08/2026)
 
-A clínica enviou a arte oficial em alta resolução. O recorte com fundo
-transparente está em `public/marca-babydog.png` (gerado por
-`scripts/gen-marca.js`) e substituiu o desenho vetorial provisório em
-`components/Logo.tsx`. O favicon (`app/icon.png`, `app/apple-icon.png`) e a
-imagem de compartilhamento (`app/opengraph-image.tsx`) já usam a marca oficial.
+A clínica enviou a arte oficial em alta resolução. **Atualizado em 20/11/2026:**
+o logo horizontal oficial (mascote + "BabyDog") substituiu o anterior no header
+e no rodapé. O arquivo com fundo transparente está em `public/logo-babydog.png`,
+gerado por `scripts/gen-logo.js` a partir de
+`scripts/logo-babydog-original.jpg`. O mesmo script gera o favicon (só a cabeça
+do cachorro: `app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`). A imagem
+de compartilhamento (`app/opengraph-image.tsx`) também usa o logo novo.
 
 **O que ainda ajudaria:** o arquivo em SVG vetorial, se existir, e um manual de
 marca — não bloqueia nada, só deixaria futuras variações mais fáceis.
@@ -112,17 +114,15 @@ dizem" automaticamente.
 
 ## 5. Lista real das especialidades
 
-**Situação atual:** o site fala em "diversos especialistas" de forma genérica,
-sem citar quais — porque não temos a lista confirmada.
+**✅ Recebido em 20/11/2026:** lista de 19 especialidades, com a indicação de
+quais atendem pelo plano Petlove Saúde. Já está no site, com o selo "Atende
+Petlove" nos cartões correspondentes.
 
-**O que enviar:** quais especialidades a clínica realmente oferece (por
-exemplo: cardiologia, dermatologia, ortopedia...) e, se quiserem exibir, o nome
-e o CRMV de cada especialista.
+**Ainda em aberto (opcional):** nome e CRMV de cada especialista, se a clínica
+quiser exibir.
 
-**Por que importa:** buscas por especialidade ("cardiologista veterinário
-Jundiaí") são muito qualificadas. Hoje o site não aparece nelas.
-
-**Onde preencher:** `lib/content.ts`, no array `atendimentos`.
+**Onde editar:** `lib/content.ts`, no array `especialidades` (`petlove: true`
+liga o selo).
 
 ---
 

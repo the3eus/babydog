@@ -41,7 +41,8 @@
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #128c7e;
 
-  /* Petlove — cor oficial da marca, usada só no selo de plano aceito na hero */
+  /* Petlove — cor oficial da marca, usada só nos selos de plano aceito
+     (hero e cartões de Especialidades) */
   --color-petlove: #4e2096;
   --color-petlove-accent: #ea534a;
 

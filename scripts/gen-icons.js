@@ -1,3 +1,8 @@
+/**
+ * OBSOLETO — não rode. Gerava os ícones a partir do mascote antigo
+ * (`public/marca-babydog.png`) e SOBRESCREVERIA os favicons atuais.
+ * Os ícones agora saem de `scripts/gen-logo.js`. Pode ser apagado.
+ */
 const sharp = require("sharp");
 const path = require("path");
 

@@ -14,7 +14,7 @@ export const contentType = "image/png";
  */
 export default async function Image() {
   const marcaBuffer = await readFile(
-    join(process.cwd(), "public", "marca-babydog.png"),
+    join(process.cwd(), "public", "logo-babydog.png"),
   );
   const marcaSrc = `data:image/png;base64,${marcaBuffer.toString("base64")}`;
 
@@ -46,30 +46,23 @@ export default async function Image() {
           }}
         />
 
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
+        {/* Logo oficial sobre um cartão branco: o texto "Baby" é azul e não
+            apareceria direto no fundo azul da imagem. */}
+        <div style={{ display: "flex" }}>
           <div
             style={{
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              width: 88,
-              height: 88,
-              borderRadius: 24,
+              padding: "20px 32px",
+              borderRadius: 28,
               background: "#ffffff",
             }}
           >
             {/* next/image não funciona dentro de ImageResponse — o Satori
                 exige <img> puro com a imagem embutida como data URI. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={marcaSrc} width={64} height={43} alt="" />
-          </div>
-          <div style={{ display: "flex", alignItems: "baseline" }}>
-            <span style={{ fontSize: 44, fontWeight: 800, color: "#ffffff" }}>
-              Baby
-            </span>
-            <span style={{ fontSize: 44, fontWeight: 800, color: "#A5E9E1" }}>
-              Dog
-            </span>
+            <img src={marcaSrc} width={304} height={75} alt="" />
           </div>
         </div>
 

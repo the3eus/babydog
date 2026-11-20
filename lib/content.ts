@@ -314,17 +314,45 @@ export const especialidadesSecao = {
   titulo: "Especialistas para casos que pedem um olhar mais aprofundado",
   subtitulo:
     "Atendimento com hora marcada, mediante confirmação prévia de disponibilidade.",
+  /** Legenda do selo exibido nos cartões com `petlove: true`. */
+  legendaPetlove: "Especialidades com este selo atendem pelo plano Petlove Saúde.",
+  /** Texto do selo; o logo da Petlove vem logo depois e completa a frase. */
+  seloPetlove: "Atende",
 } as const;
 
-export const especialidades = [
-  "Ortopedia",
-  "Endocrinologia",
-  "Oftalmologia",
-  "Ultrassonografia",
-  "Gastroenterologia",
-  "Oncologia",
-  "Nefrologia",
-] as const;
+/**
+ * Lista confirmada pela clínica em 20/11/2026, em ordem alfabética.
+ *
+ * `petlove: true` liga o selo "Atende Petlove" no cartão. Os demais são
+ * atendidos só no particular — o cartão simplesmente fica sem selo; não
+ * escrevemos "particular" no site (CRMV: nada de condição comercial).
+ *
+ * Radiologia, Ultrassonografia e Endoscopia são feitas por especialista
+ * (radiologista, ultrassonografista, endoscopista), por isso entram aqui.
+ */
+export type Especialidade = { nome: string; petlove: boolean };
+
+export const especialidades: Especialidade[] = [
+  { nome: "Cardiologia", petlove: true },
+  { nome: "Dermatologia", petlove: true },
+  { nome: "Endocrinologia", petlove: true },
+  { nome: "Endoscopia", petlove: true },
+  { nome: "Gastroenterologia", petlove: true },
+  { nome: "Geriatria", petlove: true },
+  { nome: "Hematologia", petlove: true },
+  { nome: "Medicina felina", petlove: false },
+  { nome: "Nefrologia", petlove: true },
+  { nome: "Neurologia", petlove: false },
+  { nome: "Nutrição", petlove: false },
+  { nome: "Odontologia", petlove: true },
+  { nome: "Oftalmologia", petlove: true },
+  { nome: "Oncologia", petlove: true },
+  { nome: "Ortopedia", petlove: true },
+  { nome: "Pneumologia", petlove: false },
+  { nome: "Radiologia (Raio-X)", petlove: true },
+  { nome: "Silvestres", petlove: false },
+  { nome: "Ultrassonografia", petlove: true },
+];
 
 /* -------------------------------------------------------------------------- */
 /* Nossa estrutura                                                            */
