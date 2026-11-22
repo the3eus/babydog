@@ -94,16 +94,20 @@ export const clinica = {
   /**
    * Endereço do site. Alimenta canonical, OG, sitemap e dados estruturados.
    *
-   * DECISÃO DO CLIENTE (20/08/2026): publicar primeiro em .vercel.app para
-   * validação. Enquanto `indexavel` for false, o site sobe com noindex e o
-   * robots.txt bloqueia tudo — nada é indexado antes da aprovação.
+   * Domínio definitivo: babydogcmv.com.br (informado pelo cliente em
+   * 21/11/2026; já aponta para a Vercel). O antigo,
+   * clinicaveterinariababydog.com.br, venceu em 04/08/2026.
    *
-   * PENDENTE: domínio definitivo. O antigo, clinicaveterinariababydog.com.br,
-   * venceu em 04/08/2026 e consta como inativo no registro.br.
-   * Ao definir: troque `site`, mude `indexavel` para true e publique de novo.
+   * ⚠️ NÃO use babydog.vercel.app: esse endereço pertence a outro projeto
+   * (um site de token cripto), não ao da clínica.
+   *
+   * `indexavel: true` (liberado pelo cliente em 21/11/2026): o robots.txt
+   * permite os robôs, a meta `robots` sai como index/follow e o sitemap é
+   * publicado. Para voltar a esconder o site do Google (ex.: manutenção),
+   * mude para false e publique de novo.
    */
-  site: "https://babydog.vercel.app",
-  indexavel: false,
+  site: "https://babydogcmv.com.br",
+  indexavel: true,
 } as const;
 
 /* -------------------------------------------------------------------------- */

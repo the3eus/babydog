@@ -126,13 +126,17 @@ liga o selo).
 
 ---
 
-## 6. Domínio definitivo
+## 6. Domínio definitivo · NO AR (21/11/2026)
 
-**Situação atual:** por decisão do cliente (20/08/2026), o site publica primeiro
-no endereço provisório da Vercel, **sem ser indexado**. Enquanto
-`clinica.indexavel` for `false`, o `robots.txt` bloqueia todos os robôs e as
-páginas saem com `noindex, nofollow`. Assim nada entra no Google antes da
-aprovação e nenhum endereço temporário vaza para a busca.
+**Situação atual:** o site está no domínio **babydogcmv.com.br**, com
+`clinica.site` apontando para ele e `clinica.indexavel: true` (liberado pelo
+cliente). O `robots.txt` permite os robôs e as páginas saem com `index, follow`.
+Se um dia for preciso esconder o site do Google, basta voltar `indexavel` para
+`false` — com ele desligado, o `robots.txt` bloqueia todos os robôs e as
+páginas saem com `noindex, nofollow`.
+
+⚠️ `babydog.vercel.app` **não é** da clínica (pertence a outro projeto). O
+endereço da Vercel da clínica é `babydog-the3eus-projects.vercel.app`.
 
 ⚠️ O domínio antigo, `clinicaveterinariababydog.com.br`, **venceu em 04/08/2026**
 e consta como `inactive` no registro.br. Enquanto está nesse estado, ainda dá
@@ -143,14 +147,9 @@ registro fica aberto para qualquer pessoa.
 publicam o **telefone antigo (11) 96630-7046**. Vale corrigir junto com o
 go-live, senão o tutor liga para um número que não é mais da clínica.
 
-**Como publicar de verdade, quando o domínio estiver definido:**
-
-1. `lib/content.ts` → trocar `clinica.site` pelo domínio final
-2. `lib/content.ts` → mudar `clinica.indexavel` para `true`
-3. publicar de novo e conferir `/robots.txt` e a meta `robots` da home
-
-Esses campos alimentam canonical, tags de compartilhamento, sitemap e dados
-estruturados de uma vez só.
+**Já feito (21/11/2026):** `clinica.site` trocado para o domínio final e
+`clinica.indexavel` em `true`. Esses campos alimentam canonical, tags de
+compartilhamento, sitemap e dados estruturados de uma vez só.
 
 ---
 
