@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 /**
  * Carrossel horizontal com scroll-snap nativo — arrasta com o mouse ou passa
  * o dedo direto no trilho, sem botão de seta. Só se move quando alguém
- * interage; as bolinhas embaixo indicam a posição (não são clicáveis).
+ * interage; as bolinhas embaixo indicam a posição e também navegam ao clique.
  */
 export function Carrossel({
   itens,
@@ -126,14 +126,22 @@ export function Carrossel({
       </div>
 
       {itens.length > 1 && (
-        <div aria-hidden="true" className="mt-6 flex items-center justify-center gap-2">
+        <div className="mt-6 flex items-center justify-center gap-1">
           {itens.map((_, i) => (
-            <span
+            <button
               key={i}
-              className={`size-2 rounded-full transition-all ${
-                i === indiceAtivo ? "w-5 bg-current" : "bg-current/25"
-              }`}
-            />
+              type="button"
+              onClick={() => irPara(i)}
+              aria-label={`Ir para o item ${i + 1} de ${itens.length}`}
+              aria-current={i === indiceAtivo}
+              className="p-2"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all ${
+                  i === indiceAtivo ? "w-5 bg-current" : "w-2 bg-current/25"
+                }`}
+              />
+            </button>
           ))}
         </div>
       )}

@@ -29,15 +29,12 @@ export function Hero() {
       />
 
       <div className="relative mx-auto max-w-6xl px-5 pb-14 pt-8 sm:px-6 lg:pb-20 lg:pt-14">
-        {/* Selo de plano aceito — cores e logo da Petlove. Isolado à
-            direita, fora do bloco de texto principal. */}
-        <div className="mb-5 flex justify-end sm:mb-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-white py-2.5 pl-3.5 pr-4 shadow-lg shadow-black/15">
-            <Image src={petloveLogo} alt="Petlove" className="h-5 w-auto shrink-0" />
-            <span className="text-sm font-semibold leading-snug text-petlove">
-              {heroPetlove.texto}
-            </span>
-          </div>
+        {/* Selo de plano aceito — cores e logo da Petlove. A partir do
+            `sm` fica fixo no canto superior direito; no celular não tem
+            espaço ali em cima do título, então aparece embaixo do botão
+            do WhatsApp (ver mais abaixo). */}
+        <div className="absolute right-5 top-8 z-10 hidden sm:block sm:right-6 sm:top-14 lg:top-15">
+          <SeloPetlove />
         </div>
 
         <div className="max-w-2xl">
@@ -92,6 +89,12 @@ export function Hero() {
             </div>
           </div>
 
+          {/* Selo Petlove no celular — no `sm`+ ele já aparece fixo no
+              canto superior direito (ver acima), então some daqui. */}
+          <div className="mt-4 sm:hidden">
+            <SeloPetlove />
+          </div>
+
           {/* Sinalização de confiança logo abaixo da CTA */}
           <ul className="mt-6 hidden flex-wrap gap-x-6 gap-y-2.5 sm:flex">
             {hero.selos.map((selo) => (
@@ -118,5 +121,17 @@ export function Hero() {
         </a>
       </div>
     </section>
+  );
+}
+
+/** Selo de plano aceito — logo oficial da Petlove, nas cores da marca. */
+function SeloPetlove() {
+  return (
+    <div className="inline-flex items-center gap-2 rounded-full bg-white py-2 pl-3 pr-3.5 shadow-lg shadow-black/15">
+      <Image src={petloveLogo} alt="Petlove" className="h-4 w-auto shrink-0" />
+      <span className="text-sm font-semibold leading-snug text-petlove">
+        {heroPetlove.texto}
+      </span>
+    </div>
   );
 }
