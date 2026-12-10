@@ -167,7 +167,7 @@ export const navegacao = [
   { rotulo: "A clínica", href: "/#a-clinica" },
   { rotulo: "Especialidades", href: "/#especialidades" },
   { rotulo: "Atendimentos", href: "/#atendimentos" },
-  { rotulo: "Emergência 24h", href: "/emergencia-24h" },
+  { rotulo: "Emergência", href: "/emergencia-24h" },
   { rotulo: "Dúvidas", href: "/duvidas" },
   { rotulo: "Contato", href: "/#contato" },
 ] as const;

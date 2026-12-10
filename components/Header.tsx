@@ -49,33 +49,32 @@ export function Header() {
           <Logo compacto />
         </Link>
 
-        {/* Navegação em telas grandes */}
+        {/* Navegação em telas grandes. Breakpoint em `xl` (não `lg`): com 6
+            itens + telefone + botão, `lg` (1024px) não tem largura
+            suficiente e o texto quebrava linha dentro dos links. */}
         <nav
           aria-label="Navegação principal"
-          className="hidden items-center gap-1 lg:flex"
+          className="hidden items-center gap-1 xl:flex"
         >
           {navegacao.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-brand-light hover:text-brand"
+              className="whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-brand-light hover:text-brand"
             >
               {item.rotulo}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <a
             href={linkTelefone}
             onClick={() => rastrear("clique_telefone", { origem: "header" })}
-            className="inline-flex items-center gap-2 rounded-full px-3 py-2 font-semibold text-brand transition-colors hover:bg-brand-light"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 font-semibold text-brand transition-colors hover:bg-brand-light"
           >
             <IconeTelefone className="size-[1.15rem]" />
-            <span className="hidden xl:inline">
-              {clinica.telefone.exibicao}
-            </span>
-            <span className="xl:hidden">Ligar</span>
+            {clinica.telefone.exibicao}
           </a>
           <BotaoWhatsApp
             origem="header"
@@ -84,14 +83,14 @@ export function Header() {
           />
         </div>
 
-        {/* Botão do menu em telas pequenas */}
+        {/* Botão do menu — a partir de `xl` vira o nav completo acima */}
         <button
           type="button"
           onClick={() => setAberto((v) => !v)}
           aria-expanded={aberto}
           aria-controls="menu-mobile"
           aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-          className="inline-flex size-11 items-center justify-center rounded-full text-brand transition-colors hover:bg-brand-light lg:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full text-brand transition-colors hover:bg-brand-light xl:hidden"
         >
           {aberto ? (
             <IconeFechar className="size-7" />
@@ -101,11 +100,11 @@ export function Header() {
         </button>
       </div>
 
-      {/* Painel do menu em telas pequenas */}
+      {/* Painel do menu em telas menores que `xl` */}
       <div
         id="menu-mobile"
         hidden={!aberto}
-        className="border-t border-brand-light bg-white lg:hidden"
+        className="border-t border-brand-light bg-white xl:hidden"
       >
         <nav
           aria-label="Navegação principal"
