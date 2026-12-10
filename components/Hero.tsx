@@ -62,7 +62,7 @@ export function Hero() {
                 />
               </svg>
             </span>{" "}
-            por dia
+            por dia, em Jundiaí
           </h1>
 
           <p className="mt-3 max-w-md text-sm leading-relaxed text-white/80">
@@ -128,7 +128,7 @@ export function Hero() {
 function SeloPetlove() {
   return (
     <div className="inline-flex items-center gap-2 rounded-full bg-white py-2 pl-3 pr-3.5 shadow-lg shadow-black/15">
-      <Image src={petloveLogo} alt="Petlove" className="h-4 w-auto shrink-0" />
+      <Image src={petloveLogo} alt="" className="h-4 w-auto shrink-0" />
       <span className="text-sm font-semibold leading-snug text-petlove">
         {heroPetlove.texto}
       </span>

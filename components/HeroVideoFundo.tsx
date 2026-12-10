@@ -101,7 +101,7 @@ export function HeroVideoFundo() {
         ref={videoRef}
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         onEnded={() => setTerminouPlayback(true)}
         className={`absolute inset-0 size-full scale-110 object-contain transition-opacity duration-500 sm:scale-100 sm:object-cover ${
           mostrarImagemEstatica ? "opacity-0" : "opacity-100"

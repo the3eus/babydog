@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { agencia, clinica, linkTelefone, navegacao } from "@/lib/content";
 import { rastrear } from "@/lib/track";
 import {
@@ -54,18 +55,18 @@ export function Footer() {
 
           {/* Navegação */}
           <nav aria-label="Rodapé">
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-ink">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-ink">
               Navegação
-            </h2>
+            </p>
             <ul className="mt-4 space-y-2.5">
               {navegacao.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
                     className="inline-block py-1 text-ink-soft transition-colors hover:text-brand"
                   >
                     {item.rotulo}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -73,9 +74,9 @@ export function Footer() {
 
           {/* Contato */}
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[0.14em] text-ink">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-ink">
               Contato
-            </h2>
+            </p>
             <address className="mt-4 space-y-3 not-italic leading-relaxed text-ink-soft">
               <p>
                 {clinica.endereco.logradouro}, {clinica.endereco.numero}

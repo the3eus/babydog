@@ -157,10 +157,19 @@ export const embedMapa = `https://www.google.com/maps?q=${enderecoParaMapa}&outp
 /* Navegação                                                                  */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * Âncoras levam "/" na frente (`/#a-clinica`, não só `#a-clinica`) porque o
+ * Header aparece também nas páginas novas (`/duvidas`, `/emergencia-24h`,
+ * `/especialidades/[slug]`) — sem o "/", clicar numa âncora a partir de lá
+ * tentaria rolar a página atual em vez de voltar pra home.
+ */
 export const navegacao = [
-  { rotulo: "A clínica", href: "#a-clinica" },
-  { rotulo: "Atendimentos", href: "#atendimentos" },
-  { rotulo: "Contato", href: "#contato" },
+  { rotulo: "A clínica", href: "/#a-clinica" },
+  { rotulo: "Especialidades", href: "/#especialidades" },
+  { rotulo: "Atendimentos", href: "/#atendimentos" },
+  { rotulo: "Emergência 24h", href: "/emergencia-24h" },
+  { rotulo: "Dúvidas", href: "/duvidas" },
+  { rotulo: "Contato", href: "/#contato" },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
@@ -334,28 +343,146 @@ export const especialidadesSecao = {
  * Radiologia, Ultrassonografia e Endoscopia são feitas por especialista
  * (radiologista, ultrassonografista, endoscopista), por isso entram aqui.
  */
-export type Especialidade = { nome: string; petlove: boolean };
+export type Especialidade = {
+  nome: string;
+  /** Usado na URL `/especialidades/{slug}` — sem acento nem espaço. */
+  slug: string;
+  petlove: boolean;
+  /** Frase curta e genérica sobre o escopo da especialidade, exibida na
+   *  página própria dela (`/especialidades/{slug}`). Não descreve protocolo,
+   *  equipamento específico nem promete resultado — só o tipo de caso
+   *  atendido, pra não esbarrar na regra do CRMV. */
+  descricao: string;
+};
 
 export const especialidades: Especialidade[] = [
-  { nome: "Cardiologia", petlove: true },
-  { nome: "Dermatologia", petlove: true },
-  { nome: "Endocrinologia", petlove: true },
-  { nome: "Endoscopia", petlove: true },
-  { nome: "Gastroenterologia", petlove: true },
-  { nome: "Geriatria", petlove: true },
-  { nome: "Hematologia", petlove: true },
-  { nome: "Medicina felina", petlove: false },
-  { nome: "Nefrologia", petlove: true },
-  { nome: "Neurologia", petlove: false },
-  { nome: "Nutrição", petlove: false },
-  { nome: "Odontologia", petlove: true },
-  { nome: "Oftalmologia", petlove: true },
-  { nome: "Oncologia", petlove: true },
-  { nome: "Ortopedia", petlove: true },
-  { nome: "Pneumologia", petlove: false },
-  { nome: "Radiologia (Raio-X)", petlove: true },
-  { nome: "Silvestres", petlove: false },
-  { nome: "Ultrassonografia", petlove: true },
+  {
+    nome: "Cardiologia",
+    slug: "cardiologia",
+    petlove: true,
+    descricao:
+      "Avaliação e acompanhamento do coração do seu pet, para casos que pedem atenção cardiológica especializada.",
+  },
+  {
+    nome: "Dermatologia",
+    slug: "dermatologia",
+    petlove: true,
+    descricao:
+      "Investigação e acompanhamento de alterações na pele, no pelo e nos ouvidos do seu pet.",
+  },
+  {
+    nome: "Endocrinologia",
+    slug: "endocrinologia",
+    petlove: true,
+    descricao:
+      "Acompanhamento de distúrbios hormonais, como diabetes e alterações da tireoide.",
+  },
+  {
+    nome: "Endoscopia",
+    slug: "endoscopia",
+    petlove: true,
+    descricao:
+      "Exame endoscópico conduzido por especialista, como apoio ao diagnóstico clínico.",
+  },
+  {
+    nome: "Gastroenterologia",
+    slug: "gastroenterologia",
+    petlove: true,
+    descricao:
+      "Avaliação do sistema digestivo em casos de vômito, diarreia e outras alterações gastrointestinais.",
+  },
+  {
+    nome: "Geriatria",
+    slug: "geriatria",
+    petlove: true,
+    descricao:
+      "Acompanhamento voltado às necessidades específicas de pets mais idosos.",
+  },
+  {
+    nome: "Hematologia",
+    slug: "hematologia",
+    petlove: true,
+    descricao:
+      "Avaliação de alterações no sangue e no sistema circulatório do seu pet.",
+  },
+  {
+    nome: "Medicina felina",
+    slug: "medicina-felina",
+    petlove: false,
+    descricao:
+      "Atendimento clínico voltado às particularidades de gatos, da consulta de rotina a casos mais específicos.",
+  },
+  {
+    nome: "Nefrologia",
+    slug: "nefrologia",
+    petlove: true,
+    descricao: "Acompanhamento de doenças renais e do trato urinário.",
+  },
+  {
+    nome: "Neurologia",
+    slug: "neurologia",
+    petlove: false,
+    descricao:
+      "Avaliação de alterações neurológicas, como convulsões e problemas de equilíbrio e movimento.",
+  },
+  {
+    nome: "Nutrição",
+    slug: "nutricao",
+    petlove: false,
+    descricao:
+      "Orientação nutricional considerando a condição clínica e a fase de vida do seu pet.",
+  },
+  {
+    nome: "Odontologia",
+    slug: "odontologia",
+    petlove: true,
+    descricao: "Avaliação e cuidado da saúde bucal do seu pet.",
+  },
+  {
+    nome: "Oftalmologia",
+    slug: "oftalmologia",
+    petlove: true,
+    descricao:
+      "Avaliação e acompanhamento de alterações nos olhos e na visão do seu pet.",
+  },
+  {
+    nome: "Oncologia",
+    slug: "oncologia",
+    petlove: true,
+    descricao: "Acompanhamento de pets em investigação ou tratamento oncológico.",
+  },
+  {
+    nome: "Ortopedia",
+    slug: "ortopedia",
+    petlove: true,
+    descricao:
+      "Avaliação de alterações ósseas, articulares e musculares, incluindo casos cirúrgicos.",
+  },
+  {
+    nome: "Pneumologia",
+    slug: "pneumologia",
+    petlove: false,
+    descricao: "Avaliação de alterações respiratórias do seu pet.",
+  },
+  {
+    nome: "Radiologia (Raio-X)",
+    slug: "radiologia",
+    petlove: true,
+    descricao: "Exames de imagem por raio-X, como apoio ao diagnóstico clínico.",
+  },
+  {
+    nome: "Silvestres",
+    slug: "silvestres",
+    petlove: false,
+    descricao:
+      "Atendimento a aves e outros animais silvestres, com hora marcada.",
+  },
+  {
+    nome: "Ultrassonografia",
+    slug: "ultrassonografia",
+    petlove: true,
+    descricao: "Exames de ultrassonografia, como apoio ao diagnóstico clínico.",
+  },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -602,4 +729,26 @@ export const localizacao = {
     "Estamos na Avenida Antônio Frederico Ozanan, no Jardim Liberdade. Toque no mapa para abrir a rota no seu aplicativo de navegação.",
   ctaMaps: "Abrir no Google Maps",
   ctaWaze: "Abrir no Waze",
+} as const;
+
+/* -------------------------------------------------------------------------- */
+/* Página — Emergência 24h (`/emergencia-24h`)                                */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Conteúdo só repete fatos já confirmados em `clinica` e `duvidas` — nenhuma
+ * promessa nova, nenhum protocolo clínico inventado (regra CRMV no topo
+ * deste arquivo).
+ */
+export const emergencia = {
+  sobrelinha: "Emergência 24 horas",
+  titulo: `Emergência veterinária 24 horas em ${clinica.endereco.cidade}`,
+  subtitulo:
+    "A Baby Dog funciona 24 horas por dia, todos os dias do ano — inclusive de madrugada, fins de semana e feriados.",
+  paragrafos: [
+    "Quando o seu pet precisa de atendimento fora do horário comercial, não é preciso esperar até o dia seguinte: a recepção da Baby Dog atende a qualquer hora, todos os dias.",
+    "Antes de vir, fale com a gente pelo WhatsApp ou por telefone. Assim conseguimos entender o caso do seu pet e orientar o próximo passo.",
+  ],
+  ctaPrimario: "Falar no WhatsApp agora",
+  ctaSecundario: "Ligar agora",
 } as const;

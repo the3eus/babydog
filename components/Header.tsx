@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { clinica, linkTelefone, navegacao } from "@/lib/content";
 import { rastrear } from "@/lib/track";
@@ -40,13 +41,13 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
-        <a
-          href="#topo"
+        <Link
+          href="/#topo"
           className="shrink-0"
           aria-label={`${clinica.nomeCurto} — ir para o início`}
         >
           <Logo compacto />
-        </a>
+        </Link>
 
         {/* Navegação em telas grandes */}
         <nav
@@ -54,13 +55,13 @@ export function Header() {
           className="hidden items-center gap-1 lg:flex"
         >
           {navegacao.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               className="rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-brand-light hover:text-brand"
             >
               {item.rotulo}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -111,14 +112,14 @@ export function Header() {
           className="flex flex-col gap-1 px-5 py-4"
         >
           {navegacao.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
               onClick={() => setAberto(false)}
               className="rounded-2xl px-4 py-3.5 text-lg font-medium text-ink transition-colors hover:bg-brand-light hover:text-brand"
             >
               {item.rotulo}
-            </a>
+            </Link>
           ))}
 
           <div className="mt-3 flex flex-col gap-2.5 border-t border-brand-light pt-4">

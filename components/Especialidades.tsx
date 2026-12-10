@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { especialidades, especialidadesSecao } from "@/lib/content";
 import { IconeCheck } from "./icons";
 import petloveLogo from "@/public/petlove-logo.png";
@@ -14,7 +15,10 @@ import petloveLogo from "@/public/petlove-logo.png";
  */
 export function Especialidades() {
   return (
-    <section className="bg-surface-alt py-20 lg:py-28">
+    <section
+      id="especialidades"
+      className="scroll-mt-24 bg-surface-alt py-20 lg:py-28"
+    >
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <div className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent-dark">
@@ -38,26 +42,28 @@ export function Especialidades() {
             2 colunas estreitas os nomes longos quebravam no meio da palavra.
             A partir de md: grade de cartões iguais, selo no topo. */}
         <ul className="mt-10 grid grid-cols-1 gap-3 md:grid-cols-4 md:gap-4">
-          {especialidades.map(({ nome, petlove }) => (
-            <li
-              key={nome}
-              className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-sm ring-1 ring-brand/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-brand/25 md:flex-col md:items-stretch md:justify-start md:p-5"
-            >
-              {/* Espaço do selo. No md+ fica no topo e é reservado mesmo sem
-                  selo, para os nomes alinharem; no celular vai para a direita
-                  e some quando vazio. */}
-              <div className="order-last flex shrink-0 items-center max-md:empty:hidden md:order-first md:h-6">
-                {petlove && <SeloPetlove />}
-              </div>
+          {especialidades.map(({ nome, slug, petlove }) => (
+            <li key={nome}>
+              <Link
+                href={`/especialidades/${slug}`}
+                className="flex items-center justify-between gap-3 rounded-2xl bg-white px-4 py-3.5 shadow-sm ring-1 ring-brand/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-brand/25 md:flex-col md:items-stretch md:justify-start md:p-5"
+              >
+                {/* Espaço do selo. No md+ fica no topo e é reservado mesmo
+                    sem selo, para os nomes alinharem; no celular vai para a
+                    direita e some quando vazio. */}
+                <div className="order-last flex shrink-0 items-center max-md:empty:hidden md:order-first md:h-6">
+                  {petlove && <SeloPetlove />}
+                </div>
 
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="hidden size-9 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent-dark sm:inline-flex">
-                  <IconeCheck className="size-4" />
-                </span>
-                <span className="min-w-0 text-[0.95rem] font-semibold leading-snug text-ink">
-                  {nome}
-                </span>
-              </div>
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="hidden size-9 shrink-0 items-center justify-center rounded-xl bg-accent-light text-accent-dark sm:inline-flex">
+                    <IconeCheck className="size-4" />
+                  </span>
+                  <span className="min-w-0 text-[0.95rem] font-semibold leading-snug text-ink">
+                    {nome}
+                  </span>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>
